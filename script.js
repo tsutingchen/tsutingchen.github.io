@@ -10,7 +10,9 @@ if ('IntersectionObserver' in window) {
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  // threshold 0: reveal as soon as any part enters view. A ratio threshold never
+  // fires for sections taller than ~12 screens (e.g. Projects on a phone).
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
   targets.forEach(el => io.observe(el));
 } else {
   targets.forEach(el => el.classList.add('is-visible'));
